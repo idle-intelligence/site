@@ -7,7 +7,7 @@ description: "Decode speed follows from where a model's weights fit and how fast
 
 # How fast a model runs from your GPU, your RAM and your SSD
 
-A desktop from 2020 with a 10 GB graphics card runs Qwen3.8-Flash-Next, a model of 176 billion parameters in a 79 GB file, at about 15 tokens per second. The file is eight times larger than the card's memory. How fast a model like this decodes can be worked out before downloading it, from three numbers you can look up for your own machine: how fast its GPU memory, its RAM and its SSD can be read.
+A desktop from 2020 with a 10 GB graphics card runs Qwen3.8-Flash-Next, a model of 176 billion parameters in a 79 GB file, at about 17 tokens per second. The file is eight times larger than the card's memory. How fast a model like this decodes can be worked out before downloading it, from three numbers you can look up for your own machine: how fast its GPU memory, its RAM and its SSD can be read.
 
 ## Generating a token is a memory read
 
@@ -47,7 +47,7 @@ The speed is the bandwidth of the memory the model is read from, divided by the 
 | Qwen3-30B-A3B Q4 | 17.7 GB | 1.5 GB | RAM | 37 |
 | Qwen3-Next-80B Q4 | 46.3 GB | 1.6 GB | RAM | 33 |
 | GLM-4.5-Air Q4 | 73 GB | 6.0 GB | RAM | 7.4 |
-| Qwen3.8-Flash-Next Q2_K_XL | 79 GB | 0.83 GB | RAM | 14.7 |
+| Qwen3.8-Flash-Next Q2_K_XL | 79 GB | 0.83 GB | RAM | 16.7 |
 | GLM-4.5-Air Q6_K | 99 GB | 9.0 GB | RAM and SSD | 2.4 |
 | Qwen3.5-122B Q8 | 130 GB | 7.9 GB | mostly SSD | 3.0 |
 
@@ -63,12 +63,12 @@ Leaving the table on the SSD (94% of it stayed there) cost 1.5% of decode speed.
 
 ## How close the estimate comes
 
-Bandwidth divided by bytes per token is a ceiling. Models read from RAM come close to it. Llama-3.1-8B on the GPU reaches 58% of its ceiling, and Flash-Next only a quarter of it: its ten experts per token are small, and gathering them costs the engine more time than reading them. [A scaling law for MoE decode speed across GPU, RAM and SSD]({% post_url 2026-11-05-moe-decode-speed-memory-tiers %}) works through these cases and the one model that looked faster than its ceiling.
+Bandwidth divided by bytes per token is a ceiling. Models read from RAM come close to it. Llama-3.1-8B on the GPU reaches 58% of its ceiling, and Flash-Next less than a third of it: its ten experts per token are small, and gathering them costs the engine more time than reading them. [A scaling law for MoE decode speed across GPU, RAM and SSD]({% post_url 2026-11-05-moe-decode-speed-memory-tiers %}) works through these cases and the one model that looked faster than its ceiling.
 
 How good these models' answers are, measured on the same machine against Haiku 4.5, is in [Local models against Haiku 4.5 on delegated code tasks]({% post_url 2026-09-20-local-models-against-haiku %}).
 
 ## Where this comes from
 
-That decoding is limited by memory bandwidth is well known, and so is reading a model's experts from slower memory: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's own `--cpu-moe` option all do it. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), and Flash-Next uses mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). What this post adds is the picture of the whole range on one ordinary machine: a rule that gives the speed of a model from its file size, its bytes per token and three bandwidths; the finding that a mixture-of-experts model keeps RAM speed until about a quarter of it is past RAM; the finding that what spills matters more than how much; and a model fast enough that the engine, not the memory, sets its speed.
+That decoding is limited by memory bandwidth is well known, and so is reading a model's experts from slower memory: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's own `--cpu-moe` option all do it. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), and Flash-Next uses mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). What this post adds is the picture of the whole range on one ordinary machine: a rule that gives the speed of a model from its file size, its bytes per token and three bandwidths; the finding that a mixture-of-experts model keeps RAM speed until a quarter to two fifths of its file is past RAM; the finding that what spills matters more than how much; and a model fast enough that the engine, not the memory, sets its speed.
 
 Everything here ran on one desktop: an RTX 3080 with 10 GB, a Ryzen 9 3900X, 64 GB of DDR4-3000 and a PCIe 3.0 NVMe drive. Your numbers will differ; the way to work them out does not.

@@ -9,8 +9,8 @@ demo: ""
 demo_pages: ""
 original_model: ""
 dataset: ""
-perf_highlight: 14.7 t/s decode for Qwen3.8-Flash-Next (176B, 79 GB file) on an RTX 3080 10GB + Ryzen 9 3900X + 64GB DDR4-3000
-card_proof: "176B model at 14.7 t/s on a 10 GB GPU"
+perf_highlight: 16.7 t/s decode for Qwen3.8-Flash-Next (176B, 79 GB file) on an RTX 3080 10GB + Ryzen 9 3900X + 64GB DDR4-3000
+card_proof: "176B model at 16.7 t/s on a 10 GB GPU"
 what_is: Decode speed and answer quality of large local models on one desktop, against Haiku 4.5.
 runs: native
 license: ""

@@ -23,11 +23,11 @@ For each prompt, the local model and Sonnet 4.6 answer the same request. A judge
 
 | Model | Score against Sonnet 4.6 | Decode, tokens per second |
 |---|---:|---:|
-| Qwen3.8-Flash-Next UD-Q2_K_XL | -1.03 | 14.7 |
+| Qwen3.8-Flash-Next UD-Q2_K_XL | -1.03 | 16.7 |
 | Haiku 4.5 (cloud) | -1.03 | |
 | Qwen3.6-35B Q4 | -1.60 | 42.6 |
 | GLM-4.5-Air Q4 | -1.83 | 7.4 |
-| Qwen3-Coder-30B Q4_K_M | -2.26 | 22.3 |
+| Qwen3-Coder-30B Q4_K_M | -2.26 | 30.1 |
 | Llama-3.1-8B Q4 | -3.20 | 97.3 |
 
 Scores are means over the 35 prompts. The figure has all ten models tried.

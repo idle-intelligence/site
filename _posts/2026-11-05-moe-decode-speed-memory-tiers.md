@@ -33,13 +33,19 @@ The RAM-bound models get a little more than 48 GB/s because part of each token, 
 
 ## Slowing down only the RAM
 
-The cleanest test of the rule is to change one tier and leave the others alone. Running the same RAM at DDR4-2133 instead of DDR4-3000 lowers its peak bandwidth from 48 to 34 GB/s, to 71%, and does not touch the GPU. On the same seven prompts, Qwen3-30B-A3B, whose experts are read from RAM, slowed to 77% of its speed, from 39.1 to 30.0 tokens per second. Llama-3.1-8B, entirely on the GPU, stayed at 99%, from 112.7 to 112.0.
+The cleanest test of the rule is to change one tier and leave the others alone. Running the same RAM at DDR4-2133 instead of DDR4-3000 lowered its measured read bandwidth from 42.4 to 30.6 GB/s, to 72%, and did not touch the GPU. On the same seven prompts, Qwen3-30B-A3B, whose experts are read from RAM, slowed to 85% of its speed, from 35.3 to 30.0 tokens per second. Llama-3.1-8B, entirely on the GPU, stayed at 96%, from 117.5 to 112.5.
 
-<img src="/assets/blog/moe-decode-speed-memory-tiers/ram-speed.svg" alt="Decode speed with the RAM at DDR4-2133 as a share of the speed at DDR4-3000: 99% for the model on the GPU, 77% for the model in RAM, against 71% for the RAM bandwidth" style="max-width:100%;height:auto">
+<img src="/assets/blog/moe-decode-speed-memory-tiers/ram-speed.svg" alt="Decode speed with the RAM at DDR4-2133 as a share of the speed at DDR4-3000: 96% for the model on the GPU, 85% for the model in RAM, against 72% for the RAM read bandwidth" style="max-width:100%;height:auto">
 
 ## Where RAM runs out
 
 A model larger than RAM does not drop straight to SSD speed. The operating system keeps the most used experts in RAM, and the router mostly picks those. GLM-4.5-Air Q4 (73 GB), Qwen3.5-122B Q4 (76.5 GB) and Qwen3-Next-80B Q8 (84.8 GB) all get 44 to 56 GB/s. GLM-4.5-Air Q6_K, at 99 GB, gets 22, a drop of more than half. On this machine the line is between 85 and 99 GB, a quarter to a third of the model past RAM.
+
+The same edge shows on a single model. Capping the memory Qwen3-30B-A3B (an 18.6 GB file) may use, step by step, leaves less and less of its file in RAM:
+
+<img src="/assets/blog/moe-decode-speed-memory-tiers/ram-cap.svg" alt="Decode speed of Qwen3-30B-A3B against the share of its file not in RAM: flat at 30 tokens per second up to 41%, then 27 at 47% and 22 at 53%" style="max-width:100%;height:auto">
+
+With up to 41% of the file out of RAM, it reads almost nothing from the SSD and keeps its 30 tokens per second: the experts left out are the ones the router rarely picks. Past that it starts reading the drive, 1.2 MB per token at 47% and 3.9 MB at 53%, and slows to 27 and then 22 tokens per second.
 
 Quantization can move a model across that line. Qwen3.5-122B decodes at 13.4 tokens per second at Q4 (76.5 GB) and at 3.0 at Q8 (130 GB). Q8 reads 7.9 GB per token instead of 4.2, which alone would bring it to about 7; the rest of the drop is the file no longer fitting in RAM.
 
@@ -60,7 +66,7 @@ RAM sets the pace, and the ceiling is 21 tokens per second; the model reaches 64
 
 ## When the engine sets the speed
 
-Qwen3.8-Flash-Next (UD-Q2_K_XL, 79 GB) reads 0.83 GB of experts per token, which at 48 GB/s would allow about 58 tokens per second. It decodes at 14.67, a quarter of that.
+Qwen3.8-Flash-Next (UD-Q2_K_XL, 79 GB) reads 0.83 GB of experts per token, which at 48 GB/s would allow about 58 tokens per second. It decodes at 16.7, less than a third of that.
 
 Memory is not what holds it back. Moving two of its expert layers onto the idle GPU, a tier sixteen times faster, changed its speed by 0.2%. Each token gathers ten small experts out of 512, each with a feed-forward width of only 640. Fetching that many small pieces costs the engine more time than reading the bytes, so the rule gives a ceiling this model does not approach.
 
