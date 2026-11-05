@@ -78,8 +78,8 @@
       padding: 48px 0 96px;
     }
 
-    /* A table wider than the column scrolls sideways instead of being cut off. */
-    main table { display: block; overflow-x: auto; max-width: 100%; }
+    /* A table may be wider than the text column: it takes the width it needs, centred on the column, up to the window. */
+    main table { width: max-content; max-width: calc(100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
 
     .title-row {
       display: flex;
