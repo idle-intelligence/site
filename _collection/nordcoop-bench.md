@@ -22,9 +22,9 @@ blurb: >-
   of the local models against Haiku 4.5 on delegated code tasks.
 posts:
   - title: How fast a model runs from your GPU, your RAM and your SSD
-    url: /blog/2026/11/05/gpu-ram-ssd-decode-speed/
+    url: /blog/2026/09/15/gpu-ram-ssd-decode-speed/
   - title: A scaling law for MoE decode speed across GPU, RAM and SSD
-    url: /blog/2026/11/05/moe-decode-speed-memory-tiers/
+    url: /blog/2026/09/15/moe-decode-speed-memory-tiers/
   - title: Local models against Haiku 4.5 on delegated code tasks
     url: /blog/2026/09/20/local-models-against-haiku/
 ---

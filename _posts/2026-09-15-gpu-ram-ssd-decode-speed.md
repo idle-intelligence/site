@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How fast a model runs from your GPU, your RAM and your SSD"
-date: 2026-11-05
+date: 2026-09-15
 description: "Decode speed follows from where a model's weights fit and how fast that memory can be read. Measured on a desktop with a 10 GB GPU, 64 GB of RAM and an NVMe drive."
 ---
 
@@ -63,7 +63,7 @@ Leaving the table on the SSD (94% of it stayed there) cost 1.5% of decode speed.
 
 ## How close the estimate comes
 
-Bandwidth divided by bytes per token is a ceiling. Models read from RAM come close to it. Llama-3.1-8B on the GPU reaches 58% of its ceiling, and Flash-Next less than a third of it: its ten experts per token are small, and gathering them costs the engine more time than reading them. [A scaling law for MoE decode speed across GPU, RAM and SSD]({% post_url 2026-11-05-moe-decode-speed-memory-tiers %}) works through these cases and the one model that looked faster than its ceiling.
+Bandwidth divided by bytes per token is a ceiling. Models read from RAM come close to it. Llama-3.1-8B on the GPU reaches 58% of its ceiling, and Flash-Next less than a third of it: its ten experts per token are small, and gathering them costs the engine more time than reading them. [A scaling law for MoE decode speed across GPU, RAM and SSD]({% post_url 2026-09-15-moe-decode-speed-memory-tiers %}) works through these cases and the one model that looked faster than its ceiling.
 
 How good these models' answers are, measured on the same machine against Haiku 4.5, is in [Local models against Haiku 4.5 on delegated code tasks]({% post_url 2026-09-20-local-models-against-haiku %}).
 

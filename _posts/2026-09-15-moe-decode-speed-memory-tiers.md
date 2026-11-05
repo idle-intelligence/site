@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A scaling law for MoE decode speed across GPU, RAM and SSD"
-date: 2026-11-05
+date: 2026-09-15
 description: "Decode speed is the bytes each memory tier serves per token divided by that tier's bandwidth, the slowest tier setting the pace. Checked against thirteen models on one desktop."
 ---
 
@@ -72,4 +72,4 @@ Memory is not what holds it back. Moving two of its expert layers onto the idle 
 
 ## Credits
 
-That decoding is limited by memory bandwidth is well known, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-11-05-gpu-ram-ssd-decode-speed %}).
+That decoding is limited by memory bandwidth is well known, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-09-15-gpu-ram-ssd-decode-speed %}).
