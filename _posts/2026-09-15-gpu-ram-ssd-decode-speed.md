@@ -19,7 +19,7 @@ This is the speed of generating text. Reading the prompt is a different job, lim
 
 ## Three memories, three speeds
 
-| Where the weights sit | On this machine | Bandwidth |
+| Memory | On this machine | Bandwidth |
 |---|---|---|
 | GPU memory | RTX 3080, 10 GB | 760 GB/s |
 | RAM | 64 GB of DDR4-3000, two channels | 48 GB/s at most |
@@ -41,13 +41,13 @@ Past 64 GB, a dense model would be read from the SSD and crawl. A mixture-of-exp
 
 The speed is the bandwidth of the memory the model is read from, divided by the bytes it reads per token. The bytes per token come from the model's active parameters and its quantization: about 0.56 bytes per parameter at Q4 and 1.06 at Q8.
 
-| Model | File | Read per token | Read from | Tokens per second |
+| Model | File | Per token | From | Tokens/s |
 |---|---:|---:|---|---:|
 | Llama-3.1-8B Q4 | 4.7 GB | 4.5 GB | GPU | 97 |
 | Qwen3-30B-A3B Q4 | 17.7 GB | 1.5 GB | RAM | 37 |
 | Qwen3-Next-80B Q4 | 46.3 GB | 1.6 GB | RAM | 33 |
 | GLM-4.5-Air Q4 | 73 GB | 6.0 GB | RAM | 7.4 |
-| Qwen3.8-Flash-Next Q2_K_XL | 79 GB | 0.83 GB | RAM | 16.7 |
+| Qwen3.8-Flash-Next Q2 | 79 GB | 0.83 GB | RAM | 16.7 |
 | GLM-4.5-Air Q6_K | 99 GB | 9.0 GB | RAM and SSD | 2.4 |
 | Qwen3.5-122B Q8 | 130 GB | 7.9 GB | mostly SSD | 3.0 |
 

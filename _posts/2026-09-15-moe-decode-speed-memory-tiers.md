@@ -23,7 +23,7 @@ The dashed line is 48 GB/s, the RAM's bandwidth, divided by the bytes read per t
 
 To compare models on one scale, take the decode speed times the bytes read per token. That is the bandwidth the model actually got:
 
-| Where the model is read from | Models | Bandwidth it got |
+| Read from | Models | Bandwidth |
 |---|---|---|
 | GPU | Llama-3.1-8B Q4, 4.7 GB | 438 GB/s |
 | RAM | seven models from 16 to 85 GB | 44 to 63 GB/s |
@@ -55,10 +55,10 @@ Qwen3.5-122B-A10B at Q4 decodes at 13.44 tokens per second. Counted from the ten
 
 The run kept the attention and state-space weights on the GPU and only the experts in RAM (llama.cpp's `--cpu-moe`). Of its 48 layers, 36 are state-space layers and 12 are attention.
 
-| Tier | Parameters per token | Bytes per token | Time per token |
+| Tier | Parameters | Bytes | Time per token |
 |---|---|---|---|
-| GPU, 760 GB/s | 3.4 billion, attention and state-space | 1.9 GB | 2.5 ms |
-| RAM, 48 GB/s | 4.07 billion, experts and shared feed-forward | 2.3 GB | 48 ms |
+| GPU, 760 GB/s | 3.4 B, attention and state-space | 1.9 GB | 2.5 ms |
+| RAM, 48 GB/s | 4.07 B, experts and shared feed-forward | 2.3 GB | 48 ms |
 
 <img src="/assets/blog/moe-decode-speed-memory-tiers/qwen122b.svg" alt="Qwen3.5-122B at Q4: speed predicted with all bytes read from RAM, with the GPU share counted, and measured" style="max-width:100%;height:auto">
 

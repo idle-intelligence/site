@@ -21,26 +21,22 @@ For each prompt, the local model and Sonnet 4.6 answer the same request. A judge
 
 <img src="/assets/blog/local-models-against-haiku/quality-ex-task20.svg" alt="Score against Sonnet 4.6 on 35 delegated code tasks, for ten models" style="max-width:100%;height:auto">
 
-| Model | Score against Sonnet 4.6 | Decode, tokens per second |
+| Model | Score | Tokens/s |
 |---|---:|---:|
-| Qwen3.8-Flash-Next UD-Q2_K_XL | -1.03 | 16.7 |
+| Qwen3.8-Flash-Next Q2 | -1.03 | 16.7 |
 | Haiku 4.5 (cloud) | -1.03 | |
 | Qwen3.6-35B Q4 | -1.60 | 42.6 |
 | GLM-4.5-Air Q4 | -1.83 | 7.4 |
 | Qwen3-Coder-30B Q4_K_M | -2.26 | 30.1 |
 | Llama-3.1-8B Q4 | -3.20 | 97.3 |
 
-Scores are means over the 35 prompts. The figure has all ten models tried.
+Score: mean over the 35 prompts of the local score minus Sonnet 4.6's, so 0 is as good as Sonnet. Tokens/s: decode speed on the desktop. The figure has all ten models tried.
 
 Flash-Next is a 176-billion-parameter model in a 79 GB file. It reads only 6 billion parameters per token, which is why it runs at this speed on a machine with 64 GB of RAM.
 
 Qwen3.6-35B is the faster option, at 42.6 tokens per second, for half a point less.
 
 The model made for code does not win. Qwen3-Coder-30B scores -2.26, behind the general Qwen3-30B-A3B of the same size (-1.94). On the four code families alone (codebase questions, refactors, features and deep bug fixes, 11 prompts), it scores -1.55 against -0.91 for Flash-Next.
-
-## Where Flash-Next fails
-
-Flash-Next returned an empty answer on 7 of the 35 prompts. All 7 are in the hardest families: feature implementation, deep bug fixes, audits, investigations and multi-step reasoning. Six of them reached the 16,384-token thinking cap. The empty answers stay in the score; the judge rates them like any other answer. Whether a larger thinking budget would fix them is the open question this corpus leaves.
 
 ## Quantization
 
