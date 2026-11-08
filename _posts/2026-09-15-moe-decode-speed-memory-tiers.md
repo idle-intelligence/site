@@ -33,7 +33,7 @@ The RAM-bound models get a little more than 48 GB/s because part of each token, 
 
 ## Slowing down only the RAM
 
-The cleanest test of the rule is to change one tier and leave the others alone. Running the same RAM at DDR4-2133 instead of DDR4-3000 lowered its measured read bandwidth from 42.4 to 30.6 GB/s, to 72%, and did not touch the GPU. On the same seven prompts, Qwen3-30B-A3B, whose experts are read from RAM, slowed to 85% of its speed, from 35.3 to 30.0 tokens per second. Llama-3.1-8B, entirely on the GPU, stayed at 96%, from 117.5 to 112.5.
+The cleanest test of the rule is to change one tier and leave the others alone. Running the same RAM at DDR4-2133 instead of DDR4-3000 lowered its measured read bandwidth from 42.4 to 30.6 GB/s, to 72%, and did not touch the GPU. Measured on the same seven prompts at both speeds, Qwen3-30B-A3B, whose experts are read from RAM, slowed to 85% of its speed. Llama-3.1-8B, entirely on the GPU, stayed at 96%.
 
 <img src="/assets/blog/moe-decode-speed-memory-tiers/ram-speed.svg" alt="Decode speed with the RAM at DDR4-2133 as a share of the speed at DDR4-3000: 96% for the model on the GPU, 85% for the model in RAM, against 72% for the RAM read bandwidth" style="max-width:100%;height:auto">
 
