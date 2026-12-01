@@ -74,6 +74,6 @@ Memory is not what holds it back. Moving two of its expert layers onto the idle 
 
 ## Credits
 
-That decoding is limited by memory bandwidth is well known, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-05-23-gpu-ram-ssd-decode-speed %}).
+That decoding is limited by memory bandwidth is well known, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-09-04-gpu-ram-ssd-decode-speed %}).
 
 Updated in November 2026 with a re-measure of the RAM tier at 3000 MT/s.

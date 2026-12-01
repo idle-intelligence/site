@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How fast a model runs from your GPU, your RAM and your SSD"
-date: 2026-05-23 12:00:00 +0200
+date: 2026-09-04 12:00:00 +0200
 description: "Decode speed follows from where a model's weights fit and how fast that memory can be read. Measured on a desktop with a 10 GB GPU, 64 GB of RAM and an NVMe drive."
 ---
 
