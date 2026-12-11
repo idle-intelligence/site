@@ -45,7 +45,7 @@ The name says idle: spare compute, in browser tabs that volunteer for duty. Each
 | Compute | volunteered browser tabs |
 | Tokens | local inference, so the marginal token is free |
 | Attention | spent once, on problems worth solving, then shared |
-| Taste | the one input that does not delegate, and the one that carries a name |
+| Taste | human; the reason anyone reuses the work |
 
 ## The open question
 
