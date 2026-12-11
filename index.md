@@ -15,4 +15,4 @@ wide: true
 
 {% include catalogue.html %}
 
-Try the demos in the [Demo Garden]({{ '/garden/' | relative_url }}). Click a card to know more about a project, or explore the [collection]({{ '/collection/' | relative_url }}) of all the Code, Models, Datasets for more details.
+Try the [demos]({{ '/demos/' | relative_url }}). Click a card to know more about a project, or explore the [collection]({{ '/collection/' | relative_url }}) of all the Code, Models, Datasets for more details.
