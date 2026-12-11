@@ -23,7 +23,7 @@ Today, that clock is a joke. It's a working argument frozen at one point on a cu
 
 The question I keep coming back to: what happens when you can generate a trillion tokens per second?
 
-Every crossing like this has happened before. Nobody counts the instructions it takes to render a web page, and they used to. When generating becomes as cheap as fetching, a lot of things that are looked up today get generated instead: an interface, an answer, a piece of code written for one person and thrown away.
+Every crossing like this has happened before. Nobody counts the instructions it takes to render a web page anymore. When generating becomes as cheap as fetching, a lot of things that are looked up today get generated instead: an interface, an answer, a piece of code written for one person and thrown away.
 
 That's what we mean by **language computing**. It's still computing, but the substrate is language and the operations are inference. Text becomes executable, and execution becomes conversational.
 
