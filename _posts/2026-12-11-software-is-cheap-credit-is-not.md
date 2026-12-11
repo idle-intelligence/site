@@ -28,7 +28,7 @@ If every user gets their own code, the code stops being worth sharing. What stay
 
 `import numpy` means: I am not spending my attention on linear algebra. Package registries have always been credit ledgers. Not everybody wants to rebuild everything, and they shouldn't have to.
 
-With code generated per user, the import changes shape. It becomes: call whoever already solved this. If someone has solved finding agents, use their credit and don't spend yours. Programs written in language, whose dependencies are other people's solved problems, named in language. That is roughly what we mean by language computing, and it is also where it meets networked cognition: agents calling agents.
+With code generated per user, the import changes shape. It becomes: call whoever already solved this. If someone has solved finding agents, use their credit and don't spend yours. Programs written in language, whose dependencies are other people's solved problems, named in language. That is roughly what we mean by [language computing]({% post_url 2026-02-10-the-most-expensive-clock %}), and it is also where it meets networked cognition: agents calling agents.
 
 ## Generating from scratch is the expensive path
 
