@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The most expensive clock in the world"
-date: 2026-12-11
+date: 2026-02-10
 description: "Asking a neural network what time it is costs billions of operations. It is absurd today, and the absurdity shrinks every month. A note on language computing."
 ---
 
@@ -33,6 +33,6 @@ If language is the substrate, what is the instruction set? A classic computer ha
 
 ## The catch
 
-Cheap is not free. Even when every token costs nothing, generating the same answer a million times is a million times the work. [Software is cheap, credit isn't]({% post_url 2026-12-11-software-is-cheap-credit-is-not %}): attention, taste, compute and tokens still run out, and reusing what someone already solved is still the smart move.
+Cheap is not free. Even when every token costs nothing, generating the same answer a million times is a million times the work.
 
 So the clock will stay a joke for a while. A useful one: it tells you where we are on the curve.
