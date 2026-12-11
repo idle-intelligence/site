@@ -1,0 +1,15 @@
+<div class="catalogue-grid">
+{% for g in site.data.task_groups %}
+  {% assign projects = site.collection | where: "task_group", g | where: "kind", "code" %}
+  {% for project in projects %}
+    {% if project.demo_pages and project.demo_pages != "" %}
+    <a class="grid-card" href="{{ project.demo_pages }}">
+      <span class="grid-card-task">{{ g }}</span>
+      <h3 class="grid-card-title">{{ project.title }}</h3>
+      <p class="grid-card-desc">{{ project.what_is }}</p>
+      {% if project.runs and project.runs != "" %}<p class="grid-card-tags"><span>{{ project.runs }}</span></p>{% endif %}
+    </a>
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+</div>
