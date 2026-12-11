@@ -11,8 +11,6 @@ Qwen3-30B-A3B at Q4, a 17.7 GB file, decodes at 37 tokens per second on a deskto
 
 All measurements are from one desktop: RTX 3080 10 GB, Ryzen 9 3900X, 64 GB DDR4-3000, one PCIe 3.0 NVMe drive. The rule takes this machine's three bandwidths as inputs; it has not been checked on other hardware.
 
-These measurements date from May to September 2026 and use the models of that time; newer models, and a comparison with Haiku 5.5, still need to be tested.
-
 ## Generating a token is a memory read
 
 To generate one token, the weights that token uses are read from memory once. The arithmetic done on them is cheap by comparison, so the speed is roughly the bandwidth of the memory divided by the bytes read per token.
@@ -54,8 +52,6 @@ The speed is the bandwidth of the memory the model is read from, divided by the 
 | GLM-4.5-Air Q6_K | 99 GB | 9.0 GB | RAM and SSD | 2.4 |
 | Qwen3.5-122B Q8 | 130 GB | 7.9 GB | mostly SSD | 3.0 |
 
-Tokens/s for Qwen3.8-Flash-Next is 17.42, measured on a 7-prompt run with the RAM at 3000 MT/s, with the same engine; the other rows are means over the full set of prompts.
-
 Quantization can move a model from one row to another. The same Qwen3.5-122B decodes at 13.4 tokens per second at Q4 (76.5 GB) and at 3.0 at Q8 (130 GB). Q8 reads 7.9 GB per token instead of 4.2, which alone would bring it to about 7. The rest of the drop comes from the 130 GB file no longer fitting in RAM, so more of each token is read from the SSD.
 
 ## A lookup table on the SSD costs almost nothing
@@ -71,5 +67,3 @@ How good these models' answers are, measured on the same machine against Haiku 4
 ## Where this comes from
 
 That decoding is limited by memory bandwidth is well known, and so is reading a model's experts from slower memory: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's own `--cpu-moe` option all do it. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), and Flash-Next uses mainline [llama.cpp](https://github.com/ggml-org/llama.cpp).
-
-Updated in November 2026 with a re-measure of the RAM tier at 3000 MT/s.

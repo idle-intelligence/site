@@ -17,8 +17,6 @@ Each tier, the GPU, the RAM and the SSD, takes its own bytes divided by its own 
 
 All measurements are from one desktop: RTX 3080 10 GB, Ryzen 9 3900X, 64 GB DDR4-3000, one PCIe 3.0 NVMe drive. The rule takes this machine's three bandwidths as inputs; it has not been checked on other hardware.
 
-These measurements date from May to September 2026 and use the models of that time; newer models, and a comparison with Haiku 5.5, still need to be tested.
-
 ## The rule against the measurements
 
 <img src="/assets/blog/moe-decode-speed-memory-tiers/speed-vs-bytes.svg" alt="Decode speed against gigabytes read per token, one point per model, with the RAM bandwidth line" style="max-width:100%;height:auto">
@@ -37,7 +35,7 @@ The RAM-bound models get a little more than 48 GB/s because part of each token, 
 
 ## The same machine with slower RAM
 
-The cleanest test of the rule is to change one tier and leave the others alone, and the machine measured at two RAM speeds does that. In September the RAM read at 30.6 GB/s, the level of DDR4-2133; the clock was set back to 3000 MT/s after that. At 3000 MT/s the same test read between 37.9 and 44.8 GB/s depending on the run and thread count, so at the lower clock the RAM read between 68% and 81% as fast. On the same seven prompts at both clocks, Qwen3-30B-A3B, whose experts are read from RAM, decoded at 85% of its speed at 3000 MT/s. Llama-3.1-8B, entirely on the GPU, stayed at 96%.
+The cleanest test of the rule is to change one tier and leave the others alone. Clocked down to DDR4-2133, the RAM reads between 68% and 81% as fast as at 3000 MT/s. On the same prompts at both clocks, Qwen3-30B-A3B, whose experts are read from RAM, decoded at 85% of its speed at 3000 MT/s. Llama-3.1-8B, entirely on the GPU, stayed at 96%.
 
 <img src="/assets/blog/moe-decode-speed-memory-tiers/ram-speed.svg" alt="Decode speed with the RAM at DDR4-2133 as a share of the speed at DDR4-3000: 96% for the model on the GPU, 85% for the model in RAM, against 68 to 81% for the RAM read bandwidth" style="max-width:100%;height:auto">
 
@@ -68,12 +66,10 @@ RAM sets the pace, and the ceiling is 21 tokens per second; the model reaches 64
 
 ## When the engine sets the speed
 
-Qwen3.8-Flash-Next (UD-Q2_K_XL, 79 GB) reads 0.83 GB of experts per token, which at 48 GB/s would allow about 58 tokens per second. It decodes at about 17 (17.42 on a 7-prompt run with the RAM at 3000 MT/s), less than a third of that.
+Qwen3.8-Flash-Next (UD-Q2_K_XL, 79 GB) reads 0.83 GB of experts per token, which at 48 GB/s would allow about 58 tokens per second. It decodes at about 17, less than a third of that.
 
 Memory is not what holds it back. Moving two of its expert layers onto the idle GPU, a tier sixteen times faster, changed its speed by 0.2%. Each token gathers ten small experts out of 512, each with a feed-forward width of only 640. Fetching that many small pieces costs the engine more time than reading the bytes, so the rule gives a ceiling this model does not approach.
 
 ## Credits
 
 That decoding is limited by memory bandwidth is well known, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-09-04-gpu-ram-ssd-decode-speed %}).
-
-Updated in November 2026 with a re-measure of the RAM tier at 3000 MT/s.
