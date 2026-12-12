@@ -15,10 +15,10 @@ It isn't. Four things still run out.
 
 - **Attention.** Someone has to look at the problem long enough to make progress on it.
 - **Taste.** Someone has to decide which of the many plausible answers is the right one.
-- **Compute.** Every generation, test and crawl runs on hardware someone pays for.
-- **Tokens.** Compute with a price tag attached.
+- **Compute.** Hardware, in a data center, paid for by someone.
+- **Tokens.** The metered unit. Spent on every call, right answer or wrong.
 
-Those are flows: they get spent. What is left when they were spent well is a stock, and the best word we have for it is **credit**. Both senses apply. Credit as in a balance you can draw on, and credit as in a name attached to the work.
+Those are flows. Spent well, they leave a stock behind, and the best word we have for it is **credit**. Both senses apply. Credit as in a balance you can draw on, and credit as in a name attached to the work.
 
 ## The reusable layer moves down
 
@@ -28,7 +28,7 @@ If every user gets their own code, the code stops being worth sharing. What stay
 
 `import numpy` means: I am not spending my attention on linear algebra. Package registries have always been credit ledgers. Not everybody wants to rebuild everything, and they shouldn't have to.
 
-With code generated per user, the import changes shape. It becomes: call whoever already solved this. If someone has solved finding agents, use their credit and don't spend yours. Programs written in language, whose dependencies are other people's solved problems, named in language. That is roughly what we mean by [language computing]({% post_url 2026-02-10-the-most-expensive-clock %}), and it is also where it meets networked cognition: agents calling agents.
+With code generated per user, the import changes shape. It becomes: call whoever already solved this. If someone has solved finding agents, use their credit and don't spend yours. Programs written in language: not files of instructions, but descriptions of intent. Their dependencies are not packages you install, but problems other people have already solved, named the same way you would name the program itself. That is roughly what we mean by [language computing]({% post_url 2026-02-10-the-most-expensive-clock %}), and it is also where it meets networked cognition: agents calling agents.
 
 ## Generating from scratch is the expensive path
 
@@ -49,6 +49,6 @@ The name says idle: spare compute, in browser tabs that volunteer for duty. Each
 
 ## The open question
 
-Credit concentrates. Whoever solved a problem first collects all the reuse, which is the platform problem again. And there is a worse outcome: the credit gets absorbed. If a model has memorised your solution, nobody calls your index; it regenerates a weaker copy from memory, and the name falls off.
+Credit concentrates. Whoever solved a problem first collects all the reuse, which is the platform problem again. And there is a worse outcome: the credit gets absorbed. If a model has memorized your solution, nobody calls your index; it regenerates a weaker copy from memory, and the name falls off.
 
-Whether credit stays attributable and portable, or dissolves into weights, is probably the question that decides what "cheap software" ends up costing.
+Whether credit stays traceable to its source, or dissolves into weights, is the question that decides what cheap software ends up costing.
