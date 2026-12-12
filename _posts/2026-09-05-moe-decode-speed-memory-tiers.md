@@ -2,7 +2,7 @@
 layout: default
 title: "A bandwidth rule for MoE decode speed, checked on one desktop"
 date: 2026-09-05 12:00:00 +0200
-description: "Decode speed is the bytes each memory tier serves per token divided by that tier's bandwidth, the slowest tier setting the pace. Checked against twelve models on one desktop."
+description: "Decode speed is the bytes each memory tier serves per token divided by that tier's bandwidth, summed over the tiers. Checked against twelve models on one desktop."
 ---
 
 # A bandwidth rule for MoE decode speed, checked on one desktop
@@ -10,10 +10,10 @@ description: "Decode speed is the bytes each memory tier serves per token divide
 A mixture-of-experts model reads only a small part of its weights for each token, so it can run from RAM, or partly from an SSD, far beyond what fits on the GPU. Its decode speed follows from where each of its tensors sits and how fast that memory can be read:
 
 ```
-decode tokens/s = 1 / max over tiers ( bytes read from the tier per token / bandwidth of the tier )
+decode tokens/s = 1 / sum over tiers ( bytes read from the tier per token / bandwidth of the tier )
 ```
 
-Each tier, the GPU, the RAM and the SSD, takes its own bytes divided by its own bandwidth per token, and the slowest one sets the pace. This post checks that rule against twelve models.
+Each tier, the GPU, the RAM and the SSD, takes its own bytes divided by its own bandwidth per token, and the engine reads them one after the other, so the times add up. This post checks that rule against twelve models.
 
 All measurements are from one desktop: RTX 3080 10 GB, Ryzen 9 3900X, 64 GB DDR4-3000, one PCIe 3.0 NVMe drive. The rule takes this machine's three bandwidths as inputs; it has not been checked on other hardware.
 
@@ -62,7 +62,7 @@ The run kept the attention and state-space weights on the GPU and only the exper
 
 <img src="/assets/blog/moe-decode-speed-memory-tiers/qwen122b.svg" alt="Qwen3.5-122B at Q4: speed predicted with all bytes read from RAM, with the GPU share counted, and measured" style="max-width:100%;height:auto">
 
-RAM sets the pace, and the ceiling is 21 tokens per second; the model reaches 64% of it. The extra speed came from where the tensors sat, not from the architecture. State-space layers do not read fewer weight bytes per token: every layer's weights are read for every token. What they save is the KV cache, which keeps decode speed flat as the context grows.
+The two times add up to 50.4 ms, so the ceiling is 19.8 tokens per second; the model reaches 68% of it. The extra speed came from where the tensors sat, not from the architecture. State-space layers do not read fewer weight bytes per token: every layer's weights are read for every token. What they save is the KV cache, which keeps decode speed flat as the context grows.
 
 ## When the engine sets the speed
 
