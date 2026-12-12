@@ -41,7 +41,7 @@ The cleanest test of the rule is to change one tier and leave the others alone. 
 
 ## Where RAM runs out
 
-A model larger than RAM does not drop straight to SSD speed. The operating system keeps the most used experts in RAM, and the router mostly picks those. Capping the memory Qwen3-30B-A3B (an 18.6 GB file) may use, step by step, leaves less and less of its file in RAM:
+A model larger than RAM does not drop straight to SSD speed. The operating system keeps the most used experts in RAM, and the router mostly picks those. We capped how much memory Qwen3-30B-A3B (an 18.6 GB file) may use, step by step, so less and less of its file stayed in RAM:
 
 <img src="/assets/blog/moe-decode-speed-memory-tiers/ram-cap.svg" alt="Decode speed of Qwen3-30B-A3B against the share of its file not in RAM: flat at 30 tokens per second up to 41%, then 27 at 47% and 22 at 53%" style="max-width:100%;height:auto">
 
@@ -68,8 +68,8 @@ RAM sets the pace, and the ceiling is 21 tokens per second; the model reaches 64
 
 Qwen3.8-Flash-Next (UD-Q2_K_XL, 79 GB) reads 0.83 GB of experts per token, which at 48 GB/s would allow about 58 tokens per second. It decodes at about 17, less than a third of that.
 
-Memory is not what holds it back. Moving two of its expert layers onto the idle GPU, a tier sixteen times faster, changed its speed by 0.2%. Each token gathers ten small experts out of 512, each with a feed-forward width of only 640. Fetching that many small pieces costs the engine more time than reading the bytes, so the rule gives a ceiling this model does not approach.
+Moving two of its expert layers onto the idle GPU, a tier sixteen times faster, changed its speed by 0.2%. Each token gathers ten small experts out of 512, each with a feed-forward width of only 640. Fetching that many small pieces costs the engine more time than reading the bytes, so the rule gives a ceiling this model does not approach.
 
 ## Credits
 
-That decoding is limited by memory bandwidth is well known, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-09-04-gpu-ram-ssd-decode-speed %}).
+It is well known that decoding is limited by memory bandwidth, and reading experts from slower memory is established work: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's `--cpu-moe`. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) and mainline [llama.cpp](https://github.com/ggml-org/llama.cpp). The tier bandwidths of this machine and what to expect for a given model are in [How fast a model runs from your GPU, your RAM and your SSD]({% post_url 2026-09-04-gpu-ram-ssd-decode-speed %}).
