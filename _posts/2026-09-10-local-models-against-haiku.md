@@ -7,13 +7,13 @@ description: "A 176B model running on a desktop with a 10 GB GPU scores level wi
 
 # Local models against Haiku 4.5 on delegated code tasks
 
-On 35 tasks of the kind delegated to a coding agent, Qwen3.8-Flash-Next, running at 2-bit on a desktop with a 10 GB GPU, scores the same as Haiku 4.5, -1.03 each. Both are judged blind against Sonnet 4.6's answers to the same tasks. The next best local model is 0.57 behind.
+On 35 tasks of the kind delegated to a coding agent, Qwen3.8-Flash-Next, running at 2-bit on a desktop with a 10 GB GPU, scores the same as Haiku 4.5: both sit 1.03 points below Sonnet 4.6. Both are judged blind against Sonnet 4.6's answers to the same tasks. The next best local model is 0.57 behind.
 
 All measurements are from one desktop: RTX 3080 10 GB, Ryzen 9 3900X, 64 GB DDR4-3000, one PCIe 3.0 NVMe drive.
 
 ## The tasks
 
-The set has 65 prompts. 30 are one easy family, classifying step reports; they are left out of the scores here, which use the other 35, in 15 families: writing commit messages, week logs and tracker updates, answering questions about a codebase, compressing documentation, extracting structured data, multi-file refactors, implementing a feature, fixing a deep bug, auditing a codebase, open investigations, synthesis across documents, multi-hop knowledge questions, multi-step reasoning and summarising a repository. The prompts come from delegated work.
+The set has 65 prompts. Thirty are one easy family, classifying step reports, and are left out. The scores cover the other 35, across 15 families: writing commit messages, week logs and tracker updates, answering questions about a codebase, compressing documentation, extracting structured data, multi-file refactors, implementing a feature, fixing a deep bug, auditing a codebase, open investigations, synthesis across documents, multi-hop knowledge questions, multi-step reasoning and summarising a repository. The prompts are drawn from real work delegated to coding agents.
 
 ## How each answer is scored
 
@@ -33,7 +33,7 @@ For each prompt, the local model and Sonnet 4.6 answer the same request. A judge
 
 Score: mean over the 35 prompts of the local score minus Sonnet 4.6's, so 0 is as good as Sonnet. Tokens/s: decode speed on the desktop. The figure has all ten models tried.
 
-7 of Flash-Next's 35 answers were empty because the 16,384-token limit ran out during thinking; they are scored as written.
+7 of Flash-Next's 35 answers were empty because the 16,384-token limit ran out during thinking; the judge gave them 1 out of 5.
 
 Flash-Next is a 176-billion-parameter model in a 79 GB file. It reads only 6 billion parameters per token, which is why it runs at this speed on a machine with 64 GB of RAM. Qwen3.6-35B decodes at 42.6 tokens per second and scores 0.57 below it.
 

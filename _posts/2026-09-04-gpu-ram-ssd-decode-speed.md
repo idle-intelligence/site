@@ -37,7 +37,7 @@ Up to 10 GB, a model fits on the GPU. Llama-3.1-8B reads its 4.5 GB per token at
 
 From 10 to 64 GB, it fits in RAM, and the models here get about 50 GB/s. That is a little above the RAM's 48 because part of each token, the attention layers, is still read from the GPU.
 
-Past 64 GB, a dense model would be read from the SSD and crawl. A mixture-of-experts model reads only the few experts its router picks for each token, and the operating system keeps the most used ones in RAM, so it slows down gradually. [A bandwidth rule for MoE decode speed, checked on one desktop]({% post_url 2026-09-05-moe-decode-speed-memory-tiers %}) shows where that starts on this machine, by capping the RAM one model may use. The largest model tried, 290 GB, gets 9.5 GB/s.
+Past 64 GB, a dense model would be read from the SSD and crawl. A mixture-of-experts model reads only the few experts its router picks for each token, and the operating system keeps the most used ones in RAM, so it slows down gradually. [The next post]({% post_url 2026-09-05-moe-decode-speed-memory-tiers %}) shows where that starts on this machine, by capping the RAM one model may use. The largest model tried, 290 GB, gets 9.5 GB/s.
 
 ## What to expect for a given model
 
@@ -60,10 +60,10 @@ Qwen3.8-Flash-Next has 125 billion parameters in its experts and attention, with
 
 ## How close the estimate comes
 
-Bandwidth divided by bytes per token is a ceiling. Models read from RAM come close to it. Llama-3.1-8B on the GPU reaches 58% of its ceiling, and Flash-Next less than a third of it: its ten experts per token are small, and gathering them costs the engine more time than reading them. [A bandwidth rule for MoE decode speed, checked on one desktop]({% post_url 2026-09-05-moe-decode-speed-memory-tiers %}) works through these cases and the one model that looked faster than its ceiling.
+Bandwidth divided by bytes per token is a ceiling. Models read from RAM come close to it. [The next post]({% post_url 2026-09-05-moe-decode-speed-memory-tiers %}) works through the ones that fall short, and the one model that looked faster than its ceiling.
 
 How good these models' answers are, measured on the same machine against Haiku 4.5, is in [Local models against Haiku 4.5 on delegated code tasks]({% post_url 2026-09-10-local-models-against-haiku %}).
 
 ## Where this comes from
 
-That decoding is limited by memory bandwidth is well known, and so is reading a model's experts from slower memory: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's own `--cpu-moe` option all do it. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), and Flash-Next uses mainline [llama.cpp](https://github.com/ggml-org/llama.cpp).
+It is well known that decoding is limited by memory bandwidth, and so is reading a model's experts from slower memory: [FlexGen](https://arxiv.org/abs/2303.06865), [PowerInfer](https://arxiv.org/abs/2312.12456), [LLM in a flash](https://arxiv.org/abs/2312.11514), [KTransformers](https://github.com/kvcache-ai/ktransformers) and llama.cpp's own `--cpu-moe` option all do it. The runs use ikawrakow's [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), and Flash-Next uses mainline [llama.cpp](https://github.com/ggml-org/llama.cpp).
