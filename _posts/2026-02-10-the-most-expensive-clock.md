@@ -9,13 +9,13 @@ description: "Asking a neural network what time it is costs billions of operatio
 
 <p class="tagline">Note.</p>
 
-Here is a stupid idea. A swarm of small language models, running in browser tabs, that asks itself what time it is every minute. Any tab could call `Date.now()` and get the answer in a fraction of a microsecond. Instead, the question goes to a model, which reasons about it, and another model checks the answer. Billions of floating point operations to learn what a quartz crystal already knows.
+Here is a stupid idea. A swarm of small language models, running in browser tabs, asking itself what time it is every minute. Any tab can call `Date.now()` and get the answer instantly. Instead, the question goes to a model, which reasons about it, and another model checks the answer. Billions of floating point operations to learn what a quartz crystal already knows.
 
-It's completely stupid. It's also a little beautiful, because the cost is a countdown.
+It's completely stupid. It's also a little beautiful, because the cost is a countdown: it only goes down.
 
 ## The curves cross
 
-Inference gets faster and cheaper every month. Fetching the time from a clock doesn't. At some point, the difference between asking the clock and asking a model that looked at the clock stops mattering. Not because the model got cleverer, but because the inference got so cheap that nobody counts it anymore.
+Inference gets faster and cheaper every month. Fetching the time from a clock doesn't. At some point, the difference between asking the clock and asking a model that looked at the clock stops mattering. Not because the model gets cleverer, but because inference gets so cheap that nobody counts it anymore.
 
 Today, that clock is a joke. It's a working argument frozen at one point on a curve.
 
@@ -35,4 +35,4 @@ If language is the substrate, what is the instruction set? A classic computer ha
 
 Cheap is not free. Even when every token costs nothing, generating the same answer a million times is a million times the work.
 
-So the clock will stay a joke for a while. A useful one: it tells you where we are on the curve.
+So the clock stays a joke for a while. A useful one: it tells you where we are on the curve.
